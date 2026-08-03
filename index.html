@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhysicsLab Store | Professional Scientific Equipment</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* Light Theme Palette (Scientific Blue & White) */
+            --primary: #2563EB;
+            --primary-hover: #1D4ED8;
+            --secondary: #3B82F6;
+            --accent: #F59E0B;
+            --accent-hover: #D97706;
+            --bg-body: #F8FAFC;
+            --bg-card: #FFFFFF;
+            --text-main: #1E293B;
+            --text-muted: #64748B;
+            --border-color: #E2E8F0;
+            
+            /* Shadows & Radii for Apple-inspired look */
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.03);
+            --shadow-lg: 0 20px 25px -5px rgba(37, 99, 235, 0.1), 0 10px 10px -5px rgba(37, 99, 235, 0.04);
+            --radius-sm: 12px;
+            --radius-md: 20px;
+            --radius-lg: 24px;
+            --radius-full: 9999px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            
+            /* Glassmorphism */
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+
+        [data-theme="dark"] {
+            /* Dark Theme Palette */
+            --primary: #3B82F6;
+            --primary-hover: #60A5FA;
+            --secondary: #2563EB;
+            --accent: #F59E0B;
+            --bg-body: #0F172A;
+            --bg-card: #1E293B;
+            --text-main: #F8FAFC;
+            --text-muted: #94A3B8;
+            --border-color: #334155;
+            --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.6);
+            --glass-bg: rgba(15, 23, 42, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            transition: var(--transition);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, h5 { font-weight: 600; line-height: 1.2; color: var(--text-main); }
+        a { text-decoration: none; color: var(--primary); transition: var(--transition); }
+        a:hover { color: var(--primary-hover); }
+        ul { list-style: none; }
+        img { max-width: 100%; height: auto; display: block; border-radius: var(--radius-sm); }
+        
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Forms & Inputs */
+        .form-group { margin-bottom: 20px; }
+        .form-label { display: block; margin-bottom: 8px; font-weight: 500; font-size: 0.95rem; }
+        .form-control {
+            width: 100%; padding: 14px 18px; border-radius: var(--radius-sm);
+            border: 1px solid var(--border-color); background-color: var(--bg-body);
+            color: var(--text-main); font-size: 1rem; transition: var(--transition);
+        }
+        .form-control:focus {
+            outline: none; border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+        }
+        textarea.form-control { resize: vertical; min-height: 120px; }
+
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            padding: 12px 24px; border-radius: var(--radius-full);
+            font-weight: 500; font-size: 1rem; cursor: pointer;
+            border: none; transition: var(--transition); gap: 8px;
+        }
+        .btn-primary {
+            background-color: var(--primary); color: #fff;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px); box-shadow: 0 6px 16px rgba(37, 99, 235, 0.4);
+        }
+        .btn-accent {
+            background-color: var(--accent); color: #fff;
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+        }
+        .btn-accent:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px); box-shadow: 0 6px 16px rgba(245, 158, 11, 0.4);
+        }
+        .btn-outline {
+            background-color: transparent; color: var(--text-main);
+            border: 2px solid var(--border-color);
+        }
+        .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+        .btn-icon { padding: 10px; border-radius: 50%; }
+        
+        .badge {
+            padding: 4px 10px; border-radius: var(--radius-full);
+            font-size: 0.8rem; font-weight: 600;
+            background: rgba(37, 99, 235, 0.1); color: var(--primary);
+        }
+
+        .card {
+            background: var(--bg-card); border-radius: var(--radius-md);
+            padding: 24px; box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color); transition: var(--transition);
+        }
+        .card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            background: var(--glass-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--glass-border); transition: var(--transition);
+        }
+        .navbar { display: flex; justify-content: space-between; align-items: center; height: 80px; }
+        .logo {
+            font-size: 1.5rem; font-weight: 700; color: var(--text-main);
+            display: flex; align-items: center; gap: 10px; cursor: pointer;
+        }
+        .logo svg { color: var(--primary); }
+        
+        .nav-links { display: flex; gap: 32px; align-items: center; }
+        .nav-link { color: var(--text-muted); font-weight: 500; cursor: pointer; position: relative; }
+        .nav-link:hover, .nav-link.active { color: var(--primary); }
+        .nav-link.active::after {
+            content: ''; position: absolute; bottom: -5px; left: 0;
+            width: 100%; height: 2px; background: var(--primary); border-radius: 2px;
+        }
+
+        .nav-actions { display: flex; align-items: center; gap: 16px; }
+        .cart-btn { position: relative; background: none; border: none; cursor: pointer; color: var(--text-main); display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: var(--bg-body); transition: var(--transition); }
+        .cart-btn:hover { background: var(--border-color); }
+        .cart-count {
+            position: absolute; top: -5px; right: -5px; background: var(--accent); color: #fff;
+            font-size: 0.75rem; font-weight: 700; width: 22px; height: 22px;
+            display: flex; align-items: center; justify-content: center; border-radius: 50%;
+            border: 2px solid var(--glass-bg);
+        }
+
+        .mobile-menu-btn { display: none; background: none; border: none; color: var(--text-main); cursor: pointer; }
+        
+        /* View Management for SPA */
+        main { padding-top: 100px; min-height: calc(100vh - 80px - 300px); padding-bottom: 60px; }
+        .view { display: none; animation: fadeIn 0.4s ease forwards; }
+        .view.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Hero Section */
+        .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; padding: 40px 0 80px; }
+        .hero-content h1 { font-size: 3.5rem; margin-bottom: 20px; letter-spacing: -0.02em; }
+        .hero-content h1 span { color: var(--primary); }
+        .hero-content p { font-size: 1.15rem; color: var(--text-muted); margin-bottom: 30px; max-width: 500px; }
+        .hero-buttons { display: flex; gap: 16px; }
+        .hero-img { position: relative; }
+        .hero-img-bg {
+            position: absolute; top: 10%; right: 10%; width: 80%; height: 80%;
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            filter: blur(60px); opacity: 0.2; z-index: -1;
+        }
+
+        .section-header { text-align: center; margin-bottom: 50px; }
+        .section-header h2 { font-size: 2.5rem; margin-bottom: 12px; }
+        .section-header p { color: var(--text-muted); font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+
+        /* Features/Benefits */
+        .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-bottom: 80px; }
+        .feature-card { text-align: center; padding: 40px 24px; }
+        .feature-icon {
+            width: 64px; height: 64px; background: rgba(37, 99, 235, 0.1); color: var(--primary);
+            border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        /* Products Grid */
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 30px; }
+        .product-card { display: flex; flex-direction: column; overflow: hidden; padding: 0; }
+        .product-img-wrapper {
+            position: relative; width: 100%; padding-top: 75%; background: var(--bg-body);
+            overflow: hidden; border-bottom: 1px solid var(--border-color);
+        }
+        .product-img-wrapper img {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            object-fit: contain; padding: 20px; transition: transform 0.5s ease;
+        }
+        .product-card:hover .product-img-wrapper img { transform: scale(1.05); }
+        .product-content { padding: 24px; display: flex; flex-direction: column; flex-grow: 1; }
+        .product-title { font-size: 1.2rem; margin: 8px 0; }
+        .product-desc { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px; flex-grow: 1; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .product-footer { display: flex; justify-content: space-between; align-items: center; margin-top: auto; }
+        .product-price { font-size: 1.4rem; font-weight: 700; color: var(--primary); }
+        
+        /* Products Page Layout */
+        .shop-layout { display: grid; grid-template-columns: 250px 1fr; gap: 40px; }
+        .shop-sidebar h4 { margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid var(--border-color); }
+        .filter-list { display: flex; flex-direction: column; gap: 10px; }
+        .filter-item {
+            display: flex; align-items: center; justify-content: space-between;
+            color: var(--text-muted); cursor: pointer; transition: var(--transition);
+        }
+        .filter-item:hover, .filter-item.active { color: var(--primary); font-weight: 500; }
+        
+        .shop-toolbar {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 30px; flex-wrap: wrap; gap: 20px;
+        }
+        .search-box { position: relative; width: 100%; max-width: 300px; }
+        .search-box input { padding-left: 40px; }
+        .search-box svg { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
+
+        /* Cart Layout */
+        .cart-layout { display: grid; grid-template-columns: 1fr 350px; gap: 40px; }
+        .cart-item { display: flex; align-items: center; gap: 20px; padding: 20px 0; border-bottom: 1px solid var(--border-color); }
+        .cart-item-img { width: 100px; height: 100px; background: var(--bg-body); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; padding: 10px; }
+        .cart-item-img img { max-height: 100%; }
+        .cart-item-info { flex-grow: 1; }
+        .cart-item-title { font-weight: 600; font-size: 1.1rem; margin-bottom: 5px; }
+        .cart-item-price { color: var(--primary); font-weight: 600; }
+        .qty-controls { display: flex; align-items: center; gap: 15px; margin-top: 10px; }
+        .qty-btn { background: var(--bg-body); border: 1px solid var(--border-color); width: 30px; height: 30px; border-radius: 5px; cursor: pointer; color: var(--text-main); }
+        .cart-summary { position: sticky; top: 100px; }
+        .summary-row { display: flex; justify-content: space-between; margin-bottom: 15px; color: var(--text-muted); }
+        .summary-total { display: flex; justify-content: space-between; margin-top: 20px; padding-top: 20px; border-top: 2px dashed var(--border-color); font-size: 1.25rem; font-weight: 700; color: var(--text-main); }
+        
+        .empty-cart { text-align: center; padding: 60px 20px; }
+        .empty-cart svg { width: 80px; height: 80px; color: var(--border-color); margin-bottom: 20px; }
+
+        /* Contact Layout */
+        .contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; }
+        .contact-info-item { display: flex; gap: 20px; margin-bottom: 30px; }
+        .contact-icon { width: 50px; height: 50px; background: rgba(37, 99, 235, 0.1); color: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .map-placeholder { width: 100%; height: 300px; background: var(--border-color); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; color: var(--text-muted); margin-top: 30px; }
+        
+        /* About Layout */
+        .about-hero { text-align: center; padding: 40px 0 60px; }
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+
+        /* Footer */
+        footer { background: var(--bg-card); border-top: 1px solid var(--border-color); padding: 60px 0 30px; margin-top: 40px; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 40px; margin-bottom: 40px; }
+        .footer-logo { font-size: 1.5rem; font-weight: 700; color: var(--text-main); display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+        .footer-logo svg { color: var(--primary); }
+        .footer-links h4 { margin-bottom: 20px; }
+        .footer-links ul li { margin-bottom: 12px; }
+        .footer-links ul li a { color: var(--text-muted); }
+        .footer-links ul li a:hover { color: var(--primary); }
+        .social-links { display: flex; gap: 15px; margin-top: 20px; }
+        .social-links a { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--bg-body); color: var(--text-main); }
+        .social-links a:hover { background: var(--primary); color: #fff; }
+        .footer-bottom { text-align: center; padding-top: 30px; border-top: 1px solid var(--border-color); color: var(--text-muted); font-size: 0.9rem; }
+
+        /* Toast Notifications */
+        #toast-container { position: fixed; bottom: 30px; right: 30px; z-index: 9999; display: flex; flex-direction: column; gap: 15px; }
+        .toast {
+            min-width: 300px; padding: 16px 24px; border-radius: var(--radius-sm);
+            background: var(--bg-card); color: var(--text-main); box-shadow: var(--shadow-md);
+            border-left: 4px solid var(--primary); display: flex; align-items: center; justify-content: space-between;
+            animation: slideInRight 0.3s ease forwards;
+        }
+        .toast.success { border-left-color: #10B981; }
+        .toast.error { border-left-color: #EF4444; }
+        @keyframes slideInRight { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+        @keyframes fadeOut { to { opacity: 0; transform: translateY(10px); } }
+
+        /* Responsive Media Queries */
+        @media (max-width: 1024px) {
+            .shop-layout { grid-template-columns: 200px 1fr; }
+        }
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed; top: 80px; left: 0; width: 100%; height: calc(100vh - 80px);
+                background: var(--bg-card); flex-direction: column; padding: 40px 20px;
+                transform: translateX(100%); transition: var(--transition); justify-content: flex-start;
+            }
+            .nav-links.show { transform: translateX(0); }
+            .mobile-menu-btn { display: block; }
+            
+            .hero, .contact-layout, .about-grid, .cart-layout { grid-template-columns: 1fr; }
+            .hero { text-align: center; padding-top: 20px; }
+            .hero-buttons { justify-content: center; }
+            .features-grid { grid-template-columns: 1fr; }
+            .shop-layout { grid-template-columns: 1fr; }
+            .shop-sidebar { display: none; /* In a real app, make this a drawer */ }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 480px) {
+            .footer-grid { grid-template-columns: 1fr; }
+            .cart-item { flex-direction: column; text-align: center; }
+            .qty-controls { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container navbar">
+            <div class="logo" data-link="home">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                PhysicsLab
+            </div>
+
+            <ul class="nav-links" id="nav-links">
+                <li><a class="nav-link active" data-link="home">Home</a></li>
+                <li><a class="nav-link" data-link="about">About</a></li>
+                <li><a class="nav-link" data-link="products">Products</a></li>
+                <li><a class="nav-link" data-link="contact">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="cart-btn" id="theme-toggle" aria-label="Toggle Theme">
+                    <svg id="theme-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                </button>
+                
+                <button class="cart-btn" data-link="cart" aria-label="Shopping Cart">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                    <span class="cart-count" id="cart-count">0</span>
+                </button>
+
+                <button class="mobile-menu-btn" id="mobile-menu-btn">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="app">
+        
+        <div id="view-home" class="view active">
+            <div class="container">
+                <section class="hero">
+                    <div class="hero-content">
+                        <span class="badge" style="margin-bottom: 15px; display: inline-block;">Premium Quality Instruments</span>
+                        <h1>Equip Your Lab for <span>Discovery</span></h1>
+                        <p>Explore our comprehensive catalog of high-precision physics laboratory equipment, sensors, and educational kits designed for schools, universities, and professional researchers.</p>
+                        <div class="hero-buttons">
+                            <button class="btn btn-primary" data-link="products">Shop Now <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></button>
+                            <button class="btn btn-outline" data-link="about">Learn More</button>
+                        </div>
+                    </div>
+                    <div class="hero-img">
+                        <div class="hero-img-bg"></div>
+                        <img src="https://placehold.co/800x600/2563EB/FFFFFF?text=Modern+Microscope" alt="Scientific Equipment" style="border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);">
+                    </div>
+                </section>
+
+                <section style="padding: 60px 0;">
+                    <div class="section-header">
+                        <h2>Why Choose PhysicsLab?</h2>
+                        <p>We provide industry-leading scientific tools with a commitment to accuracy, durability, and educational excellence.</p>
+                    </div>
+                    <div class="features-grid">
+                        <div class="card feature-card">
+                            <div class="feature-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></div>
+                            <h3>High Precision</h3>
+                            <p style="color: var(--text-muted); margin-top: 10px;">Our instruments guarantee accurate measurements for reliable experimental results.</p>
+                        </div>
+                        <div class="card feature-card">
+                            <div class="feature-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
+                            <h3>ISO Certified</h3>
+                            <p style="color: var(--text-muted); margin-top: 10px;">All equipment complies with international laboratory safety and quality standards.</p>
+                        </div>
+                        <div class="card feature-card">
+                            <div class="feature-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg></div>
+                            <h3>Global Shipping</h3>
+                            <p style="color: var(--text-muted); margin-top: 10px;">Secure and fast delivery to educational institutions and labs worldwide.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section style="padding: 40px 0 80px;">
+                    <div class="section-header" style="display: flex; justify-content: space-between; align-items: flex-end; text-align: left;">
+                        <div>
+                            <h2>Featured Instruments</h2>
+                            <p style="margin: 0;">Top-rated equipment chosen by educators and researchers.</p>
+                        </div>
+                        <button class="btn btn-outline" data-link="products">View All</button>
+                    </div>
+                    <div class="products-grid" id="featured-products-grid">
+                        <!-- Rendered by JS -->
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <div id="view-about" class="view">
+            <div class="container">
+                <section class="about-hero">
+                    <h1>About <span style="color: var(--primary);">PhysicsLab</span></h1>
+                    <p style="color: var(--text-muted); max-width: 700px; margin: 20px auto 0; font-size: 1.1rem;">Advancing scientific discovery by providing world-class laboratory equipment to minds that shape the future.</p>
+                </section>
+
+                <div class="about-grid" style="margin-bottom: 80px;">
+                    <div>
+                        <img src="https://placehold.co/800x600/2563EB/FFFFFF?text=Modern+Laboratory" alt="Laboratory" style="border-radius: var(--radius-md); box-shadow: var(--shadow-md);">
+                    </div>
+                    <div>
+                        <h2 style="margin-bottom: 20px;">Our History & Mission</h2>
+                        <p style="color: var(--text-muted); margin-bottom: 15px;">Founded in 2010, PhysicsLab Store began with a simple mission: to make high-quality, professional-grade scientific instruments accessible to educational institutions of all levels.</p>
+                        <p style="color: var(--text-muted); margin-bottom: 25px;">We believe that hands-on experimentation is the cornerstone of understanding physics. By supplying robust and precise tools, we empower educators to demonstrate complex principles and students to discover the laws of nature firsthand.</p>
+                        
+                        <div style="display: flex; gap: 30px;">
+                            <div>
+                                <h3 style="color: var(--primary); font-size: 2rem;">15+</h3>
+                                <p style="font-size: 0.9rem; color: var(--text-muted);">Years Experience</p>
+                            </div>
+                            <div>
+                                <h3 style="color: var(--primary); font-size: 2rem;">10k+</h3>
+                                <p style="font-size: 0.9rem; color: var(--text-muted);">Labs Equipped</p>
+                            </div>
+                            <div>
+                                <h3 style="color: var(--primary); font-size: 2rem;">100%</h3>
+                                <p style="font-size: 0.9rem; color: var(--text-muted);">Quality Guarantee</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" style="text-align: center; padding: 60px 40px; margin-bottom: 60px;">
+                    <h2>Laboratory Standards</h2>
+                    <p style="color: var(--text-muted); max-width: 600px; margin: 15px auto 30px;">Every product in our catalog undergoes rigorous testing to ensure it meets strict international educational and professional laboratory standards.</p>
+                    <button class="btn btn-primary" data-link="contact">Contact Our Specialists</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-products" class="view">
+            <div class="container">
+                <div class="shop-toolbar" style="margin-top: 20px;">
+                    <h2>Shop Equipment</h2>
+                    <div style="display: flex; gap: 15px;">
+                        <div class="search-box">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                            <input type="text" class="form-control" id="search-input" placeholder="Search instruments...">
+                        </div>
+                        <select class="form-control" id="sort-select" style="width: auto;">
+                            <option value="default">Sort by Default</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="name">Name: A to Z</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="shop-layout">
+                    <aside class="shop-sidebar card" style="align-self: start;">
+                        <h4>Categories</h4>
+                        <div class="filter-list" id="category-filters">
+                            <span class="filter-item active" data-category="all">All Products <span>(10)</span></span>
+                            <span class="filter-item" data-category="Measuring">Measuring Inst. <span>(2)</span></span>
+                            <span class="filter-item" data-category="Electrical">Electrical <span>(2)</span></span>
+                            <span class="filter-item" data-category="Mechanics">Mechanics <span>(2)</span></span>
+                            <span class="filter-item" data-category="Optical">Optical <span>(2)</span></span>
+                            <span class="filter-item" data-category="Sensors">Sensors <span>(2)</span></span>
+                        </div>
+                    </aside>
+                    
+                    <div>
+                        <div class="products-grid" id="main-products-grid">
+                            <!-- Rendered by JS -->
+                        </div>
+                        <div id="no-products-msg" style="display: none; text-align: center; padding: 40px; color: var(--text-muted);">
+                            No products found matching your criteria.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-contact" class="view">
+            <div class="container">
+                <div class="section-header" style="margin-top: 40px;">
+                    <h2>Contact Us</h2>
+                    <p>Have questions about bulk orders, technical specifications, or shipping? Our team is ready to help.</p>
+                </div>
+
+                <div class="contact-layout">
+                    <div>
+                        <div class="card" style="margin-bottom: 30px;">
+                            <div class="contact-info-item">
+                                <div class="contact-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg></div>
+                                <div>
+                                    <h4 style="margin-bottom: 5px;">Headquarters</h4>
+                                    <p style="color: var(--text-muted); font-size: 0.95rem;">101 Science Avenue, Innovation Park<br>Tech City, TC 90210</p>
+                                </div>
+                            </div>
+                            <div class="contact-info-item">
+                                <div class="contact-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></div>
+                                <div>
+                                    <h4 style="margin-bottom: 5px;">Phone</h4>
+                                    <p style="color: var(--text-muted); font-size: 0.95rem;">+1 (555) 123-4567<br>Mon-Fri, 9am - 5pm EST</p>
+                                </div>
+                            </div>
+                            <div class="contact-info-item" style="margin-bottom: 0;">
+                                <div class="contact-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></div>
+                                <div>
+                                    <h4 style="margin-bottom: 5px;">Email Support</h4>
+                                    <p style="color: var(--text-muted); font-size: 0.95rem;">sales@physicslabstore.demo<br>support@physicslabstore.demo</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Google Maps Placeholder -->
+                        <div class="map-placeholder">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-bottom: 10px; display:block; margin: 0 auto;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                            <br>[ Interactive Map Placeholder ]
+                        </div>
+                    </div>
+
+                    <div>
+                        <form class="card" id="contact-form">
+                            <h3 style="margin-bottom: 25px;">Send us a Message</h3>
+                            <div class="form-group">
+                                <label class="form-label">Full Name</label>
+                                <input type="text" class="form-control" required placeholder="Dr. Jane Doe">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Email Address</label>
+                                <input type="email" class="form-control" required placeholder="jane@university.edu">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Subject</label>
+                                <input type="text" class="form-control" required placeholder="Quote for Mechanics Kit">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Message</label>
+                                <textarea class="form-control" required placeholder="How can we assist you?"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-cart" class="view">
+            <div class="container">
+                <div class="section-header" style="margin-top: 40px; text-align: left;">
+                    <h2>Shopping Cart</h2>
+                    <p>Review your selected equipment before proceeding to checkout.</p>
+                </div>
+
+                <div class="cart-layout">
+                    <div class="card" id="cart-items-container">
+                        <!-- Rendered by JS -->
+                        <div class="empty-cart" id="empty-cart-msg">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                            <h3>Your cart is empty</h3>
+                            <p style="color: var(--text-muted); margin-top: 10px; margin-bottom: 20px;">Looks like you haven't added any scientific equipment yet.</p>
+                            <button class="btn btn-primary" data-link="products">Continue Shopping</button>
+                        </div>
+                    </div>
+
+                    <div class="card cart-summary">
+                        <h3 style="margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid var(--border-color);">Order Summary</h3>
+                        <div class="summary-row"><span>Subtotal</span> <span id="cart-subtotal">$0.00</span></div>
+                        <div class="summary-row"><span>Shipping</span> <span>Calculated at checkout</span></div>
+                        <div class="summary-row"><span>Tax</span> <span>Calculated at checkout</span></div>
+                        <div class="summary-total"><span>Total</span> <span id="cart-total" style="color: var(--primary);">$0.00</span></div>
+                        
+                        <button class="btn btn-accent" style="width: 100%; margin-top: 25px; padding: 15px;" id="checkout-btn" disabled>Proceed to Checkout</button>
+                        <p style="font-size: 0.8rem; color: var(--text-muted); text-align: center; margin-top: 15px;">*This is a demo store. No real transactions occur.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-logo">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                        PhysicsLab
+                    </div>
+                    <p style="color: var(--text-muted); margin-bottom: 20px; font-size: 0.95rem; max-width: 300px;">The premier destination for professional grade physics laboratory equipment, tailored for education and research.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+                        <a href="#" aria-label="Twitter"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg></a>
+                        <a href="#" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#" data-link="home">Home</a></li>
+                        <li><a href="#" data-link="about">About Us</a></li>
+                        <li><a href="#" data-link="products">Shop Products</a></li>
+                        <li><a href="#" data-link="contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="#" onclick="document.querySelector('[data-link=products]').click(); setTimeout(()=>document.querySelector('[data-category=Measuring]').click(),100)">Measuring Inst.</a></li>
+                        <li><a href="#" onclick="document.querySelector('[data-link=products]').click(); setTimeout(()=>document.querySelector('[data-category=Optical]').click(),100)">Optical Equipment</a></li>
+                        <li><a href="#" onclick="document.querySelector('[data-link=products]').click(); setTimeout(()=>document.querySelector('[data-category=Electrical]').click(),100)">Electrical Sets</a></li>
+                        <li><a href="#" onclick="document.querySelector('[data-link=products]').click(); setTimeout(()=>document.querySelector('[data-category=Mechanics]').click(),100)">Mechanics Kits</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Newsletter</h4>
+                    <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 15px;">Subscribe for updates on new equipment and educational resources.</p>
+                    <form id="newsletter-form" style="display: flex; gap: 10px;">
+                        <input type="email" class="form-control" placeholder="Email Address" required style="padding: 10px; flex-grow: 1;">
+                        <button type="submit" class="btn btn-primary" style="padding: 10px 15px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg></button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 PhysicsLab Store. All rights reserved. Demo E-commerce Site.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="toast-container"></div>
+
+    <script>
+        // --- 1. State & Data ---
+        const productsData = [
+            {
+                id: 1,
+                name: "Digital Multimeter",
+                category: "Electrical",
+                price: 45.99,
+                rating: 4.8,
+                image: `data:image/svg+xml;charset=utf-8,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#f8fafc"/><rect x="130" y="40" width="140" height="220" rx="15" fill="#f59e0b"/><rect x="150" y="60" width="100" height="50" rx="5" fill="#94a3b8"/><text x="200" y="95" font-family="monospace" font-size="24" fill="#0f172a" text-anchor="middle">0.00</text><circle cx="200" cy="150" r="30" fill="#334155"/><circle cx="200" cy="150" r="10" fill="#f8fafc"/><line x1="200" y1="150" x2="180" y2="130" stroke="#f8fafc" stroke-width="4" stroke-linecap="round"/><circle cx="160" cy="220" r="12" fill="#ef4444"/><circle cx="200" cy="220" r="12" fill="#1e293b"/><circle cx="240" cy="220" r="12" fill="#1e293b"/></svg>')}`,
+                desc: "High-precision digital multimeter for measuring voltage, current, and resistance."
+            },
+            {
+                id: 2,
+                name: "Oscilloscope",
+                category: "Measuring",
+                price: 349.50,
+                rating: 4.9,
+                image: `data:image/svg+xml;charset=utf-8,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#f8fafc"/><rect x="60" y="70" width="280" height="160" rx="10" fill="#cbd5e1"/><rect x="70" y="80" width="160" height="140" rx="5" fill="#0f172a"/><path d="M70 150 Q110 50, 150 150 T230 150" fill="none" stroke="#22c55e" stroke-width="4"/><circle cx="280" cy="100" r="15" fill="#3b82f6"/><circle cx="320" cy="100" r="15" fill="#3b82f6"/><circle cx="280" cy="150" r="15" fill="#64748b"/><circle cx="320" cy="150" r="15" fill="#64748b"/><rect x="270" y="190" width="60" height="20" rx="5" fill="#94a3b8"/></svg>')}`,
+                desc: "2-channel digital storage oscilloscope with 100MHz bandwidth."
+            },
+            {
+                id: 3,
+                name: "Vernier Caliper",
+                category: "Measuring",
+                price: 34.00,
+                rating: 4.7,
+                image: `data:image/svg+xml;charset=utf-8,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#f8fafc"/><rect x="80" y="140" width="260" height="20" fill="#94a3b8"/><path d="M80 140 L60 100 L75 100 L90 140 Z" fill="#64748b"/><path d="M80 160 L60 200 L75 200 L90 160 Z" fill="#64748b"/><rect x="130" y="130" width="60" height="40" rx="4" fill="#cbd5e1"/><path d="M140 130 L130 90 L145 90 L150 130 Z" fill="#64748b"/><path d="M140 170 L130 210 L145 210 L150 170 Z" fill="#64748b"/><line x1="160" y1="130" x2="160" y2="120" stroke="#0f172a" stroke-width="2"/><line x1="100" y1="140" x2="330" y2="140" stroke="#1e293b" stroke-width="1" stroke-dasharray="2 4"/></svg>')}`,
+                desc: "Stainless steel vernier caliper for precise internal and external measurements."
+            },
+            {
+                id: 4,
+                name: "Optical Prism",
+                category: "Optical",
+                price: 18.50,
+                rating: 4.8,
+                image: `data:image/svg+xml;charset=utf-8,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#f8fafc"/><polygon points="200,60 100,240 300,240" fill="#e2e8f0" stroke="#94a3b8" stroke-width="4" opacity="0.8"/><line x1="40" y1="180" x2="140" y2="180" stroke="#ffffff" stroke-width="6"/><line x1="140" y1="180" x2="260" y2="150" stroke="#f8fafc" stroke-width="4"/><line x1="260" y1="150" x2="360" y2="110" stroke="#ef4444" stroke-width="4"/><line x1="260" y1="150" x2="360" y2="130" stroke="#eab308" stroke-width="4"/><line x1="260" y1="150" x2="360" y2="150" stroke="#22c55e" stroke-width="4"/><line x1="260" y1="150" x2="360" y2="170" stroke="#3b82f6" stroke-width="4"/><line x1="260" y1="150" x2="360" y2="190" stroke="#a855f7" stroke-width="4"/></svg>')}`,
+                desc: "Equilateral glass prism for demonstrating light dispersion and spectrum."
+            },
+            {
+                id: 5,
+                name: "Newton's Cradle",
+                category: "Mechanics",
+                price: 25.00,
+                rating: 4.9,
+                image: `data:image/svg+xml;charset=utf-8,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#f8fafc"/><rect x="100" y="230" width="200" height="15" rx="5" fill="#78350f"/><path d="M120 230 L140 80 L260 80 L280 230" fill="none" stroke="#94a3b8" stroke-width="6"/><line x1="160" y1="80" x2="160" y2="180" stroke="#64748b" stroke-width="2"/><circle cx="160" cy="195" r="15" fill="#cbd5e1"/><line x1="190" y1="80" x2="190" y2="180" stroke="#64748b" stroke-width="2"/><circle cx="190" cy="195" r="15" fill="#cbd5e1"/><line x1="220" y1="80" x2="220" y2="180" stroke="#64748b" stroke-width="2"/><circle cx="220" cy="195" r="15" fill="#cbd5e1"/><line x1="250" y1="80" x2="280" y2="130" stroke="#64748b" stroke-width="2"/><circle cx="288" cy="140" r="15" fill="#cbd5e1"/></svg>')}`,
+                desc: "Demonstrate conservation of momentum and energy with this classic desk toy."
+            },
+            {
+                id: 6,
+                name: "DC Power Supply",
+                category: "Electrical",
+                price: 115.00,
+                rating: 4.6,
+                image: `data:image/svg+xml;charset=utf-8,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#f8fafc"/><rect x="90" y="80" width="220" height="140" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="2"/><rect x="110" y="100" width="180" height="45" rx="4" fill="#0f172a"/><text x="150" y="132" font-family="monospace" font-size="28" fill="#ef4444">12.00 V</text><circle cx="130" cy="180" r="15" fill="#94a3b8"/><circle cx="180" cy="180" r="15" fill="#94a3b8"/><circle cx="240" cy="185" r="12" fill="#ef4444"/><circle cx="270" cy="185" r="12" fill="#1e293b"/></svg>')}`,
+                desc: "Adjustable 0-30V DC laboratory power supply with digital display."
+            },
+            {
+                id: 7,
+                name: "Optical Bench",
+                category: "Optical",
+                price: 349.99,
+                rating: 4.8,
+                image: `data:image/svg+xml;charset=utf-8,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#f8fafc"/><rect x="40" y="160" width="320" height="15" fill="#94a3b8"/><rect x="50" y="175" width="20" height="20" fill="#334155"/><rect x="330" y="175" width="20" height="20" fill="#334155"/><rect x="100" y="110" width="10" height="50" fill="#64748b"/><rect x="90" y="90" width="30" height="20" fill="#1e293b"/><rect x="200" y="120" width="10" height="40" fill="#64748b"/><circle cx="205" cy="100" r="20" fill="#cbd5e1" stroke="#3b82f6" stroke-width="2"/><rect x="280" y="100" width="10" height="60" fill="#64748b"/><rect x="275" y="80" width="20" height="20" fill="#f8fafc" stroke="#1e293b"/></svg>')}`,
+                desc: "Precision optical bench with riders for optics experiments and lens focal length."
+            },
+            {
+                id: 8,
+                name: "Force Sensor",
+                category: "Sensors",
+                price: 85.00,
+                rating: 4.5,
+                image: `data:image/svg+xml;charset=utf-8,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#f8fafc"/><rect x="160" y="80" width="80" height="120" rx="10" fill="#3b82f6"/><rect x="170" y="100" width="60" height="30" rx="4" fill="#f8fafc"/><text x="200" y="122" font-family="sans-serif" font-weight="bold" font-size="16" fill="#1e293b" text-anchor="middle">9.8 N</text><circle cx="200" cy="160" r="8" fill="#1e293b"/><circle cx="200" cy="180" r="8" fill="#1e293b"/><path d="M195 200 L195 240 C195 250, 210 250, 210 240 L210 230" fill="none" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/></svg>')}`,
+                desc: "High-resolution digital force sensor for mechanics and friction labs."
+            }
+        ];
+
+        let cart = JSON.parse(localStorage.getItem('physlab_cart')) || [];
+        let currentCategory = 'all';
+        let searchQuery = '';
+        let currentSort = 'default';
+
+        // --- 2. Utility Functions ---
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `
+                <span>${message}</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="cursor:pointer;" onclick="this.parentElement.remove()">
+                    <line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            `;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.animation = 'fadeOut 0.3s ease forwards';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        function formatPrice(price) {
+            return `$${price.toFixed(2)}`;
+        }
+
+        // --- 3. Routing (SPA Logic) ---
+        function navigateTo(viewId) {
+            // Hide all views
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            // Show target
+            document.getElementById(`view-${viewId}`).classList.add('active');
+            
+            // Update Nav links
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            const activeLinks = document.querySelectorAll(`[data-link="${viewId}"].nav-link`);
+            activeLinks.forEach(l => l.classList.add('active'));
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // Close mobile menu if open
+            if(document.getElementById('nav-links').classList.contains('show')) {
+                document.getElementById('nav-links').classList.remove('show');
+            }
+
+            // View specific logic
+            if(viewId === 'cart') renderCart();
+        }
+
+        document.querySelectorAll('[data-link]').forEach(el => {
+            el.addEventListener('click', (e) => {
+                e.preventDefault();
+                navigateTo(e.currentTarget.getAttribute('data-link'));
+            });
+        });
+
+        // --- 4. Products Logic ---
+        function createProductCard(product, isFeatured = false) {
+            return `
+                <div class="card product-card">
+                    <div class="product-img-wrapper">
+                        <img src="${product.image}" alt="${product.name}" loading="lazy">
+                        <span class="badge" style="position:absolute; top:15px; left:15px; background:var(--glass-bg); backdrop-filter:blur(4px); border:1px solid var(--border-color);">${product.category}</span>
+                    </div>
+                    <div class="product-content">
+                        <div style="display:flex; align-items:center; gap:5px; color:var(--accent); font-size:0.9rem;">
+                            ★ ${product.rating}
+                        </div>
+                        <h3 class="product-title">${product.name}</h3>
+                        <p class="product-desc">${product.desc}</p>
+                        <div class="product-footer">
+                            <span class="product-price">${formatPrice(product.price)}</span>
+                            <button class="btn btn-icon btn-primary" onclick="addToCart(${product.id})" aria-label="Add to cart">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderProducts() {
+            // Featured Grid (Home)
+            const featuredGrid = document.getElementById('featured-products-grid');
+            if(featuredGrid) {
+                featuredGrid.innerHTML = productsData.slice(0, 3).map(p => createProductCard(p, true)).join('');
+            }
+
+            // Main Grid (Shop)
+            const mainGrid = document.getElementById('main-products-grid');
+            const noMsg = document.getElementById('no-products-msg');
+            
+            if(!mainGrid) return;
+
+            let filtered = productsData.filter(p => {
+                const matchCat = currentCategory === 'all' || p.category === currentCategory;
+                const matchSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase());
+                return matchCat && matchSearch;
+            });
+
+            // Sorting
+            if(currentSort === 'price-low') filtered.sort((a,b) => a.price - b.price);
+            else if(currentSort === 'price-high') filtered.sort((a,b) => b.price - a.price);
+            else if(currentSort === 'name') filtered.sort((a,b) => a.name.localeCompare(b.name));
+
+            if(filtered.length === 0) {
+                mainGrid.style.display = 'none';
+                noMsg.style.display = 'block';
+            } else {
+                mainGrid.style.display = 'grid';
+                noMsg.style.display = 'none';
+                mainGrid.innerHTML = filtered.map(p => createProductCard(p)).join('');
+            }
+        }
+
+        // Filters Event Listeners
+        document.querySelectorAll('.filter-item').forEach(item => {
+            item.addEventListener('click', (e) => {
+                document.querySelectorAll('.filter-item').forEach(i => i.classList.remove('active'));
+                e.currentTarget.classList.add('active');
+                currentCategory = e.currentTarget.getAttribute('data-category');
+                renderProducts();
+            });
+        });
+
+        document.getElementById('search-input')?.addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            renderProducts();
+        });
+
+        document.getElementById('sort-select')?.addEventListener('change', (e) => {
+            currentSort = e.target.value;
+            renderProducts();
+        });
+
+        // --- 5. Cart Logic ---
+        function updateCartCount() {
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cart-count').innerText = count;
+            localStorage.setItem('physlab_cart', JSON.stringify(cart));
+        }
+
+        window.addToCart = function(id) {
+            const product = productsData.find(p => p.id === id);
+            if(!product) return;
+            
+            const existing = cart.find(item => item.id === id);
+            if(existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            updateCartCount();
+            showToast(`${product.name} added to cart!`);
+            
+            // If already on cart view, re-render
+            if(document.getElementById('view-cart').classList.contains('active')) {
+                renderCart();
+            }
+        };
+
+        window.updateQuantity = function(id, delta) {
+            const item = cart.find(i => i.id === id);
+            if(item) {
+                item.quantity += delta;
+                if(item.quantity <= 0) {
+                    cart = cart.filter(i => i.id !== id);
+                }
+                updateCartCount();
+                renderCart();
+            }
+        };
+
+        window.removeFromCart = function(id) {
+            cart = cart.filter(i => i.id !== id);
+            updateCartCount();
+            renderCart();
+            showToast('Item removed from cart.');
+        };
+
+        function renderCart() {
+            const container = document.getElementById('cart-items-container');
+            const emptyMsg = document.getElementById('empty-cart-msg');
+            const subtotalEl = document.getElementById('cart-subtotal');
+            const totalEl = document.getElementById('cart-total');
+            const checkoutBtn = document.getElementById('checkout-btn');
+
+            // Clear old items (keep empty msg)
+            Array.from(container.children).forEach(child => {
+                if(child.id !== 'empty-cart-msg') child.remove();
+            });
+
+            if(cart.length === 0) {
+                emptyMsg.style.display = 'block';
+                subtotalEl.innerText = '$0.00';
+                totalEl.innerText = '$0.00';
+                checkoutBtn.disabled = true;
+                return;
+            }
+
+            emptyMsg.style.display = 'none';
+            checkoutBtn.disabled = false;
+            let subtotal = 0;
+
+            cart.forEach(item => {
+                subtotal += item.price * item.quantity;
+                const div = document.createElement('div');
+                div.className = 'cart-item';
+                div.innerHTML = `
+                    <div class="cart-item-img">
+                        <img src="${item.image}" alt="${item.name}">
+                    </div>
+                    <div class="cart-item-info">
+                        <h4 class="cart-item-title">${item.name}</h4>
+                        <div style="color: var(--text-muted); font-size: 0.9rem;">Category: ${item.category}</div>
+                        <div class="qty-controls">
+                            <button class="qty-btn" onclick="updateQuantity(${item.id}, -1)">-</button>
+                            <span>${item.quantity}</span>
+                            <button class="qty-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
+                            <button class="btn btn-outline" style="padding: 5px 10px; font-size: 0.8rem; margin-left:auto; border:none; color:#EF4444;" onclick="removeFromCart(${item.id})">Remove</button>
+                        </div>
+                    </div>
+                    <div class="cart-item-price">${formatPrice(item.price * item.quantity)}</div>
+                `;
+                container.appendChild(div);
+            });
+
+            subtotalEl.innerText = formatPrice(subtotal);
+            // Assuming $15 shipping flat rate if cart > 0, + 8% tax
+            const shipping = 15.00;
+            const tax = subtotal * 0.08;
+            totalEl.innerText = formatPrice(subtotal + shipping + tax);
+        }
+
+        // --- 6. Form Validations ---
+        document.getElementById('contact-form')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            showToast('Message sent! Our team will reply within 24 hours.');
+            e.target.reset();
+        });
+
+        document.getElementById('newsletter-form')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            showToast('Subscribed to newsletter successfully!');
+            e.target.reset();
+        });
+
+        document.getElementById('checkout-btn')?.addEventListener('click', () => {
+            showToast('Demo Checkout: Thank you for testing PhysicsLab Store!');
+            cart = [];
+            updateCartCount();
+            renderCart();
+        });
+
+        // --- 7. Theme & UI Interactions ---
+        const themeBtn = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        
+        function setTheme(isDark) {
+            if(isDark) {
+                document.body.setAttribute('data-theme', 'dark');
+                themeIcon.innerHTML = '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>';
+                localStorage.setItem('physlab_theme', 'dark');
+            } else {
+                document.body.removeAttribute('data-theme');
+                themeIcon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+                localStorage.setItem('physlab_theme', 'light');
+            }
+        }
+
+        themeBtn.addEventListener('click', () => {
+            const isDark = document.body.hasAttribute('data-theme');
+            setTheme(!isDark);
+        });
+
+        // Mobile Menu
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('nav-links').classList.toggle('show');
+        });
+
+        // Initialization
+        const savedTheme = localStorage.getItem('physlab_theme');
+        if(savedTheme === 'dark') setTheme(true);
+        
+        renderProducts();
+        updateCartCount();
+
+    </script>
+</body>
+</html>
